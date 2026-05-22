@@ -1,0 +1,192 @@
+name: IronLog CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  FLUTTER_VERSION: '3.16.9'
+  NODE_VERSION: '20'
+
+jobs:
+  # ── Backend Tests ───────────────────────────────────────────
+  backend-test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: ironlog_test
+          POSTGRES_USER: ironlog
+          POSTGRES_PASSWORD: test_pass
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Run linter
+        working-directory: backend
+        run: npm run lint
+
+      - name: Run unit tests
+        working-directory: backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: ironlog
+          DB_PASS: test_pass
+          DB_NAME: ironlog_test
+          JWT_SECRET: test_secret_key_32_chars_minimum
+        run: npm run test:cov
+
+      - name: Run e2e tests
+        working-directory: backend
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: ironlog
+          DB_PASS: test_pass
+          DB_NAME: ironlog_test
+          JWT_SECRET: test_secret_key_32_chars_minimum
+        run: npm run test:e2e
+
+  # ── Flutter Tests ───────────────────────────────────────────
+  flutter-test:
+    name: Flutter Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: Generate code
+        working-directory: flutter_app
+        run: flutter pub run build_runner build --delete-conflicting-outputs
+
+      - name: Analyze
+        working-directory: flutter_app
+        run: flutter analyze
+
+      - name: Run tests
+        working-directory: flutter_app
+        run: flutter test --coverage
+
+  # ── Build Android ───────────────────────────────────────────
+  build-android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    needs: [backend-test, flutter-test]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: Generate code
+        working-directory: flutter_app
+        run: flutter pub run build_runner build --delete-conflicting-outputs
+
+      - name: Build AAB
+        working-directory: flutter_app
+        env:
+          REVENUECAT_API_KEY: ${{ secrets.REVENUECAT_API_KEY_ANDROID }}
+          ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+        run: flutter build appbundle --release --dart-define=REVENUECAT_API_KEY=$REVENUECAT_API_KEY
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: flutter_app/build/app/outputs/bundle/release/app-release.aab
+
+  # ── Build iOS ───────────────────────────────────────────────
+  build-ios:
+    name: Build iOS
+    runs-on: macos-latest
+    needs: [backend-test, flutter-test]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: 'stable'
+          cache: true
+
+      - name: Get dependencies
+        working-directory: flutter_app
+        run: flutter pub get
+
+      - name: Generate code
+        working-directory: flutter_app
+        run: flutter pub run build_runner build --delete-conflicting-outputs
+
+      - name: Build IPA
+        working-directory: flutter_app
+        run: flutter build ipa --no-codesign
+
+  # ── Deploy Backend ──────────────────────────────────────────
+  deploy-backend:
+    name: Deploy Backend
+    runs-on: ubuntu-latest
+    needs: [backend-test]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: |
+          docker build -t ironlog-api:${{ github.sha }} \
+            --target production ./backend
+
+      - name: Push to registry
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+          docker tag ironlog-api:${{ github.sha }} ${{ secrets.DOCKER_USERNAME }}/ironlog-api:latest
+          docker push ${{ secrets.DOCKER_USERNAME }}/ironlog-api:latest
+
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            cd /app/ironlog
+            docker-compose pull api
+            docker-compose up -d api
+            docker-compose exec -T api npm run migration:run
