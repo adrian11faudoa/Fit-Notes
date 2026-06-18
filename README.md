@@ -1,4 +1,4 @@
-# 🏋️ IronLog — Gym Workout Tracker
+# 🏋️ FitForge — Gym Workout Tracker
 
 > A production-ready, offline-first gym tracking app inspired by FitNotes, Strong, and Hevy.
 > Fast. Clean. Monetizable. Ready for Google Play & App Store.
@@ -27,7 +27,7 @@
 ## Project Structure
 
 ```
-ironlog/
+fitforge/
 ├── flutter_app/              # Flutter mobile application
 │   ├── lib/
 │   │   ├── core/             # DI, error handling, network, storage, theme
@@ -69,8 +69,8 @@ ironlog/
 ### 1. Clone & Setup
 
 ```bash
-git clone https://github.com/yourorg/ironlog.git
-cd ironlog
+git clone https://github.com/yourorg/fitforge.git
+cd fitforge
 ```
 
 ### 2. Backend (Docker)

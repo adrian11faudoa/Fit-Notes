@@ -27,9 +27,9 @@ extension SubscriptionTierX on SubscriptionTier {
 // ── Product IDs (match RevenueCat dashboard) ──────────────────
 
 class RevenueCatIds {
-  static const String proMonthly = 'ironlog_pro_monthly';
-  static const String proYearly = 'ironlog_pro_yearly';
-  static const String lifetime = 'ironlog_lifetime';
+  static const String proMonthly = 'fitforge_pro_monthly';
+  static const String proYearly = 'fitforge_pro_yearly';
+  static const String lifetime = 'fitforge_lifetime';
   static const String entitlement = 'pro';  // RevenueCat entitlement ID
 }
 

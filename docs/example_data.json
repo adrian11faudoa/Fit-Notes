@@ -1,0 +1,183 @@
+{
+  "example_workouts": [
+    {
+      "id": "a1b2c3d4-0000-0000-0000-000000000001",
+      "name": "Push Day A",
+      "startedAt": "2024-03-01T09:00:00Z",
+      "finishedAt": "2024-03-01T09:58:00Z",
+      "totalVolumeKg": 5230.5,
+      "isCompleted": true,
+      "exercises": [
+        {
+          "id": "we-0001",
+          "exercise": {
+            "id": "00000000-0000-0000-0001-000000000001",
+            "name": "Bench Press (Barbell)",
+            "category": "Chest",
+            "primaryMuscle": "Chest"
+          },
+          "sortOrder": 0,
+          "sets": [
+            { "setNumber": 1, "setType": "warmup", "weightKg": 60, "reps": 12, "isCompleted": true },
+            { "setNumber": 2, "setType": "normal", "weightKg": 80, "reps": 8,  "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 90, "reps": 6,  "isCompleted": true },
+            { "setNumber": 4, "setType": "normal", "weightKg": 100,"reps": 5,  "isCompleted": true, "isPr": true }
+          ]
+        },
+        {
+          "id": "we-0002",
+          "exercise": {
+            "id": "00000000-0000-0000-0001-000000000002",
+            "name": "Incline Dumbbell Press",
+            "category": "Chest",
+            "primaryMuscle": "Upper Chest"
+          },
+          "sortOrder": 1,
+          "sets": [
+            { "setNumber": 1, "setType": "normal", "weightKg": 30, "reps": 10, "isCompleted": true },
+            { "setNumber": 2, "setType": "normal", "weightKg": 32, "reps": 8,  "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 32, "reps": 7,  "isCompleted": true }
+          ]
+        },
+        {
+          "id": "we-0003",
+          "exercise": {
+            "id": "00000000-0000-0000-0004-000000000001",
+            "name": "Overhead Press (Barbell)",
+            "category": "Shoulders",
+            "primaryMuscle": "Front Deltoids"
+          },
+          "sortOrder": 2,
+          "sets": [
+            { "setNumber": 1, "setType": "normal", "weightKg": 55, "reps": 8, "isCompleted": true },
+            { "setNumber": 2, "setType": "normal", "weightKg": 57, "reps": 6, "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 57, "reps": 6, "isCompleted": true }
+          ]
+        },
+        {
+          "id": "we-0004",
+          "exercise": {
+            "id": "00000000-0000-0000-0005-000000000003",
+            "name": "Tricep Pushdown (Cable)",
+            "category": "Arms",
+            "primaryMuscle": "Triceps"
+          },
+          "sortOrder": 3,
+          "sets": [
+            { "setNumber": 1, "setType": "normal", "weightKg": 30, "reps": 12, "isCompleted": true },
+            { "setNumber": 2, "setType": "normal", "weightKg": 32, "reps": 10, "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 32, "reps": 9,  "isCompleted": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a1b2c3d4-0000-0000-0000-000000000002",
+      "name": "Leg Day — Strength Focus",
+      "startedAt": "2024-03-03T10:00:00Z",
+      "finishedAt": "2024-03-03T11:08:00Z",
+      "totalVolumeKg": 8940.0,
+      "isCompleted": true,
+      "exercises": [
+        {
+          "id": "we-0010",
+          "exercise": {
+            "id": "00000000-0000-0000-0003-000000000001",
+            "name": "Squat (Barbell High Bar)",
+            "category": "Legs",
+            "primaryMuscle": "Quadriceps"
+          },
+          "sortOrder": 0,
+          "sets": [
+            { "setNumber": 1, "setType": "warmup", "weightKg": 60,  "reps": 10, "isCompleted": true },
+            { "setNumber": 2, "setType": "warmup", "weightKg": 100, "reps": 5,  "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 130, "reps": 5,  "isCompleted": true },
+            { "setNumber": 4, "setType": "normal", "weightKg": 140, "reps": 3,  "isCompleted": true },
+            { "setNumber": 5, "setType": "normal", "weightKg": 152, "reps": 3,  "isCompleted": true, "isPr": true }
+          ]
+        },
+        {
+          "id": "we-0011",
+          "exercise": {
+            "id": "00000000-0000-0000-0003-000000000002",
+            "name": "Romanian Deadlift",
+            "category": "Legs",
+            "primaryMuscle": "Hamstrings"
+          },
+          "sortOrder": 1,
+          "sets": [
+            { "setNumber": 1, "setType": "normal", "weightKg": 80, "reps": 10, "isCompleted": true },
+            { "setNumber": 2, "setType": "normal", "weightKg": 90, "reps": 8,  "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 90, "reps": 8,  "isCompleted": true }
+          ]
+        },
+        {
+          "id": "we-0012",
+          "exercise": {
+            "id": "00000000-0000-0000-0003-000000000003",
+            "name": "Leg Press (Machine)",
+            "category": "Legs",
+            "primaryMuscle": "Quadriceps"
+          },
+          "sortOrder": 2,
+          "sets": [
+            { "setNumber": 1, "setType": "normal", "weightKg": 150, "reps": 12, "isCompleted": true },
+            { "setNumber": 2, "setType": "normal", "weightKg": 180, "reps": 10, "isCompleted": true },
+            { "setNumber": 3, "setType": "normal", "weightKg": 200, "reps": 8,  "isCompleted": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "example_personal_records": [
+    {
+      "exerciseName": "Bench Press (Barbell)",
+      "recordType": "max_weight",
+      "value": 100,
+      "unit": "kg",
+      "achievedAt": "2024-03-01"
+    },
+    {
+      "exerciseName": "Bench Press (Barbell)",
+      "recordType": "max_1rm",
+      "value": 116.7,
+      "unit": "kg",
+      "achievedAt": "2024-03-01"
+    },
+    {
+      "exerciseName": "Squat (Barbell High Bar)",
+      "recordType": "max_weight",
+      "value": 152,
+      "unit": "kg",
+      "achievedAt": "2024-03-03"
+    },
+    {
+      "exerciseName": "Deadlift (Conventional)",
+      "recordType": "max_weight",
+      "value": 180,
+      "unit": "kg",
+      "achievedAt": "2024-02-15"
+    },
+    {
+      "exerciseName": "Overhead Press (Barbell)",
+      "recordType": "max_weight",
+      "value": 70,
+      "unit": "kg",
+      "achievedAt": "2024-02-28"
+    }
+  ],
+  "example_body_measurements": [
+    { "date": "2024-01-01", "weightKg": 82.5, "bodyFatPct": 18.5 },
+    { "date": "2024-02-01", "weightKg": 83.1, "bodyFatPct": 17.8 },
+    { "date": "2024-03-01", "weightKg": 83.8, "bodyFatPct": 17.2 }
+  ],
+  "example_volume_series": [
+    { "date": "2024-02-26", "totalVolumeKg": 4200, "workoutCount": 1 },
+    { "date": "2024-02-27", "totalVolumeKg": 0,    "workoutCount": 0 },
+    { "date": "2024-02-28", "totalVolumeKg": 5100, "workoutCount": 1 },
+    { "date": "2024-03-01", "totalVolumeKg": 5230, "workoutCount": 1 },
+    { "date": "2024-03-02", "totalVolumeKg": 0,    "workoutCount": 0 },
+    { "date": "2024-03-03", "totalVolumeKg": 8940, "workoutCount": 1 },
+    { "date": "2024-03-04", "totalVolumeKg": 3800, "workoutCount": 1 }
+  ]
+}

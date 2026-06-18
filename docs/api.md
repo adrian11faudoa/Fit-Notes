@@ -1,6 +1,6 @@
-# IronLog API Documentation
+# FitForge API Documentation
 
-Base URL: `https://api.ironlog.app/v1`  
+Base URL: `https://api.fitforge.app/v1`  
 Auth: Bearer JWT token in `Authorization` header
 
 ---
@@ -327,7 +327,7 @@ Response 200:
 ### POST /subscriptions/verify
 Verify RevenueCat receipt after purchase.
 ```json
-Request: { "receiptData": "...", "productId": "ironlog_pro_monthly" }
+Request: { "receiptData": "...", "productId": "fitforge_pro_monthly" }
 Response 200: { "tier": "pro_monthly", "isPremium": true, "expiresAt": "2024-04-01T..." }
 ```
 

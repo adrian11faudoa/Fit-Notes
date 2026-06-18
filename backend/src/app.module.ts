@@ -1,5 +1,5 @@
 // ================================================================
-// IronLog Backend — NestJS
+// FitForge Backend — NestJS
 // ================================================================
 // src/app.module.ts
 
@@ -16,6 +16,7 @@ import { AnalyticsModule } from './analytics/analytics.module';
 import { SubscriptionsModule } from './subscriptions/subscriptions.module';
 import { UsersModule } from './users/users.module';
 import { SyncModule } from './sync/sync.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -29,9 +30,9 @@ import { SyncModule } from './sync/sync.module';
         type: 'postgres',
         host: config.get('DB_HOST', 'localhost'),
         port: config.get<number>('DB_PORT', 5432),
-        username: config.get('DB_USER', 'ironlog'),
-        password: config.get('DB_PASS', 'ironlog'),
-        database: config.get('DB_NAME', 'ironlog'),
+        username: config.get('DB_USER', 'fitforge'),
+        password: config.get('DB_PASS', 'fitforge'),
+        database: config.get('DB_NAME', 'fitforge'),
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         migrations: [__dirname + '/migrations/**/*{.ts,.js}'],
         synchronize: false, // Always use migrations in prod
@@ -56,6 +57,7 @@ import { SyncModule } from './sync/sync.module';
     AnalyticsModule,
     SubscriptionsModule,
     SyncModule,
+    HealthModule,
   ],
 })
 export class AppModule {}

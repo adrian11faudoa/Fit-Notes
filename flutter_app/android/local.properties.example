@@ -1,0 +1,13 @@
+# local.properties — DO NOT COMMIT (already in .gitignore)
+# Copy this file to local.properties and fill in your paths.
+
+# Android SDK location — set by Android Studio automatically
+sdk.dir=/Users/YOUR_USERNAME/Library/Android/sdk
+
+# Flutter SDK location — set by `flutter config`
+flutter.sdk=/Users/YOUR_USERNAME/development/flutter
+
+# App version (set by CI or manually)
+flutter.buildMode=release
+flutter.versionName=1.0.0
+flutter.versionCode=1

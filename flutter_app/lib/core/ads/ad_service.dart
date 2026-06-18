@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
-/// IronLog Ad Service
+/// FitForge Ad Service
 /// 
 /// Core rules:
 /// - NEVER show ads during active workouts
@@ -201,14 +201,14 @@ class AdService {
 
 import 'package:flutter/material.dart';
 
-class IronLogBannerAd extends StatefulWidget {
-  const IronLogBannerAd({super.key});
+class FitForgeBannerAd extends StatefulWidget {
+  const FitForgeBannerAd({super.key});
 
   @override
-  State<IronLogBannerAd> createState() => _IronLogBannerAdState();
+  State<FitForgeBannerAd> createState() => _FitForgeBannerAdState();
 }
 
-class _IronLogBannerAdState extends State<IronLogBannerAd> {
+class _FitForgeBannerAdState extends State<FitForgeBannerAd> {
   BannerAd? _bannerAd;
   bool _loaded = false;
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// IronLog Design System
+/// FitForge Design System
 /// Primary: Acid Yellow (#E8FF47)  Secondary: Electric Purple (#7C5CFC)
 /// Background: Near-black (#0A0A0F)  Surface: Dark card (#13131A)
 class AppTheme {

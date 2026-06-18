@@ -1,0 +1,29 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+  errors:
+    invalid_annotation_target: ignore
+  language:
+    strict-casts: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Style
+    prefer_single_quotes: true
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_final_locals: false
+    avoid_print: true
+    use_super_parameters: true
+
+    # Riverpod / Flutter
+    avoid_unnecessary_containers: true
+    use_key_in_widget_constructors: true
+
+    # Disabled
+    public_member_api_docs: false
+    lines_longer_than_80_chars: false

@@ -40,20 +40,20 @@ void main() async {
 
   runApp(
     const ProviderScope(
-      child: IronLogApp(),
+      child: FitForgeApp(),
     ),
   );
 }
 
-class IronLogApp extends ConsumerWidget {
-  const IronLogApp({super.key});
+class FitForgeApp extends ConsumerWidget {
+  const FitForgeApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(
-      title: 'IronLog',
+      title: 'FitForge',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
       darkTheme: AppTheme.dark(),

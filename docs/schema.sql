@@ -1,5 +1,5 @@
 -- ============================================================
--- IronLog Database Schema
+-- FitForge Database Schema
 -- Local: SQLite (via drift) | Cloud: PostgreSQL 15
 -- ============================================================
 

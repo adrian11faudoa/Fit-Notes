@@ -1,0 +1,65 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+terraform.tfvars
+!environments/*/terraform.tfvars.example
+
+# Flutter
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+flutter_app/.packages
+flutter_app/build/
+flutter_app/.pub-cache/
+flutter_app/coverage/
+flutter_app/**/*.g.dart
+flutter_app/**/*.freezed.dart
+flutter_app/**/*.mocks.dart
+flutter_app/android/.gradle/
+flutter_app/android/local.properties
+flutter_app/android/key.properties
+flutter_app/android/app/google-services.json
+flutter_app/ios/Pods/
+flutter_app/ios/Flutter/Flutter.framework
+flutter_app/ios/Flutter/Flutter.podspec
+flutter_app/ios/.symlinks/
+flutter_app/ios/Runner/GeneratedPluginRegistrant.*
+flutter_app/ios/GoogleService-Info.plist
+
+# Node / NestJS
+backend/node_modules/
+backend/dist/
+backend/coverage/
+backend/.nyc_output
+
+# Terraform
+infra/terraform/.terraform/
+infra/terraform/.terraform.lock.hcl
+infra/terraform/tfplan*
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.backup
+infra/terraform/crash.log
+
+# Docker
+docker/ssl/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+.history/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log
+
+# Test artifacts
+test-results/
+junit.xml

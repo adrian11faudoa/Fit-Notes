@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Allow cleartext in profile mode for performance profiling -->
+    <application
+        android:usesCleartextTraffic="true" />
+</manifest>

@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../../../../shared/widgets/ironlog_button.dart';
+import '../../../../shared/widgets/fitforge_button.dart';
 import '../providers/active_workout_provider.dart';
 import '../providers/rest_timer_provider.dart';
 import '../widgets/exercise_set_row.dart';
